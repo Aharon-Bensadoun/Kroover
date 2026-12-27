@@ -1,0 +1,1 @@
+{"name":"kroover","private":true,"version":"0.1.0","type":"module","scripts":{"dev":"vite --port 5211 --strictPort","build":"vite build"},"dependencies":{"three":"0.188.0"},"devDependencies":{"vite":"8.4.5"}}

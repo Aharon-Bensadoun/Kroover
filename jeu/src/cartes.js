@@ -1,0 +1,7 @@
+// Ce qui change d'une carte à l'autre : textes, fichiers à charger, mécanique du décor.
+export const CARTES = {
+  galaxie: { nom: 'Galaxy', monnaie: 'stars', but: 'to the galaxy', atteint: 'You reached the galaxy', jauge: 'Distance to the galaxy', texte: 'Run the rainbow road.<br>Reach the heart of the galaxy.', perle: 'Star magnet', amulette: 'Energy shield', porte: 'Star gate', sauve: 'Saved', paliers: ['Ember trail', 'Jade trail', 'Star trail', 'Rainbow trail'], poussiere: '#8f6bff', eclat: '#ffd9a0',
+    fin: { trou: 'You drifted into space', muret: 'You tripped on a hurdle', poutre: 'That barrier was low', feu: 'Too close to the plasma', rocher: 'The meteor won', cloche: 'The planet got you' }, images: ['galaxie', 'nebuleuse', 'voielactee', 'planete'], modeles: [] },
+  dragon: { nom: 'The Dragon', monnaie: 'suns', but: 'to the head', atteint: 'You reached the dragon’s head', jauge: 'Distance to the dragon’s head', texte: 'Run along the dragon’s back.<br>Reach its head before nightfall.', perle: 'Dragon pearl', amulette: 'Jade amulet', porte: 'Dragon gate', sauve: 'Saved', paliers: ['Ember trail', 'Jade trail', 'Star trail', 'Rainbow trail'], poussiere: '#bfa27e', eclat: '#d9c4a2',
+    fin: { trou: 'You fell into the clouds', muret: 'You tripped on a wall', poutre: 'That beam was low', feu: 'Too close to the fire', rocher: 'The boulder won', cloche: 'The bell got you' }, images: ['sol', 'sol_n', 'ecailles', 'ecailles_n', 'pierre', 'pierre_n', 'mer', 'nuage1', 'nuage2', 'nuage3'], modeles: ['objets'] },
+};

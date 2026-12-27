@@ -1,0 +1,9 @@
+node_modules/
+dist/
+__pycache__/
+*.log
+# Heavy drafts, generated sources and test captures, kept on the local machine
+/images/
+/objets/
+/planche/
+prompts_avant_kroover.json

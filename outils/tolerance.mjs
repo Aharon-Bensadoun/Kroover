@@ -1,0 +1,11 @@
+// Marge laissée au joueur : à quels moments peut-on appuyer sans toucher l'obstacle ? node outils/tolerance.mjs
+import { createRequire } from 'node:module'; const { chromium } = createRequire('C:/Users/bensa/source/repos/Krooven/package.json')('playwright-core');
+const b = await chromium.launch({ channel: 'chrome', headless: false, args: ['--headless=new', '--use-angle=d3d11', '--ignore-gpu-blocklist', '--mute-audio'] });
+await Promise.all([60, 700, 2600].map(async dist => { const p = await b.newPage({ viewport: { width: 200, height: 400 } }); p.on('pageerror', e => console.log('ERREUR', e.stack)); await p.goto('http://localhost:5211/?test&carte=' + (process.env.CARTE ?? 'galaxie') + '&fixe'); await p.waitForFunction(() => window.K, null, { timeout: 60000 });
+  const R = await p.evaluate(dist => { const o = {}; K.r.render = () => { };
+    for (const [type, g] of [['trou', 'haut'], ['muret', 'haut'], ['poutre', 'bas'], ['feu', 'gauche'], ['rocher', 'gauche'], ['cloche', 'droite']]) { const bons = []; let v;
+      for (let t = 0; t <= 1.3; t += .05) { K.lance(5); const P = K.par; for (let i = 0; i < 6; i++) P.section(false); for (const x of P.virages) x.pris = true; P.choses.length = 0; P.trous.length = 0; K.monde.vide(); v = P.vitesse(dist); K.j.s = 150; K.j.s0 = dist; while (P.virages[K.j.iV]?.s + 14 < 150) K.j.iV++; K.j.v = v; const s = 150 + v * 1.6; let c;
+        if (type === 'trou') { P.trou(s, v); P.choses.length = 0; c = { s: P.trous[0].s0 }; } else c = P.met(type, type === 'rocher' ? s + 10 : s, 0, type === 'cloche' ? { cote: 0 } : type === 'feu' ? { ph: 0 } : type === 'rocher' ? { v: 6.5 } : { lac: 0 }); if (type === 'cloche') c.cote = .0001;
+        let fait = false, n = 0; const h0 = K.j.heurts ?? 0; while (!K.j.mort && K.j.s < s + 14 && n++ < 400) { const d = (c.s - K.j.s) / (K.j.v + (c.v ?? 0)); if (!fait && d <= t) { K.geste(g); fait = true; } K.avance(1 / 60); K.rendu(1 / 60); } if (!K.j.mort && (K.j.heurts ?? 0) === h0) bons.push(+t.toFixed(2)); }
+      o[type] = bons.length ? `${bons[0]} à ${bons.at(-1)} s avant (${(bons.length * .05).toFixed(2)} s de marge)` : 'jamais'; } return o; }, dist); console.log(dist + ' m', JSON.stringify(R, null, 1)); await p.close(); }));
+await b.close();

@@ -1,0 +1,4 @@
+// Photo de l'accueil à plusieurs tailles de téléphone.
+import { createRequire } from 'node:module'; const { chromium } = createRequire('C:/Users/bensa/source/repos/Krooven/package.json')('playwright-core');
+const b = await chromium.launch({ channel: 'chrome', headless: false, args: ['--headless=new', '--mute-audio'] });
+await Promise.all([[390, 844], [375, 667], [430, 932], [768, 1024]].map(async ([w, h], i) => { const p = await b.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 2, isMobile: true, hasTouch: true }); await p.goto('http://localhost:5211/?test&carte=' + (process.env.CARTE ?? 'galaxie') + '&carte=' + (process.env.CARTE ?? 'galaxie')); await p.waitForFunction(() => window.K, null, { timeout: 40000 }); await p.screenshot({ path: `planche/apercu/_a${i}.png` }); })); await b.close();
