@@ -19,7 +19,7 @@ export function course(ph, v) {
     y = f > s2 ? 4 * mont * (f - s2) * (1 - f) / (1 - s2) ** 2 : -Math.min(.04, 4 * mont * s2 / (Math.PI * (1 - s2))) * Math.sin(Math.PI * f / s2), // en l'air : une vraie chute libre ; au sol : la jambe amortit
     app = Math.cos(TAU * (ph - st / 2)), cb = Math.cos(TAU * (ph - .745)); // app = 1 : appui gauche ; les bras suivent les jambes avec un léger retard
   for (const [C, d] of [['L', 0], ['R', .5]]) {
-    const a = (((ph + d) % 1) + 1) % 1, u = a < st ? a / st * .25 : .25 + (a - st) / (1 - st) * .75; o['ha' + C] = cat(CUISSE, u) * k + tang; o['ge' + C] = cat(GENOU, u) * (.6 + .4 * k); o['ch' + C] = cat(CHEV, u); o['ec' + C] = -7;
+    const a = (((ph + d) % 1) + 1) % 1, u = a < st ? a / st * .25 : .25 + (a - st) / (1 - st) * .75; o['ha' + C] = cat(CUISSE, u) * k + tang; o['ge' + C] = cat(GENOU, u) * (.6 + .4 * k); o['ch' + C] = cat(CHEV, u); o['ec' + C] = -4;
     // pied tenu au sol : la pointe recule exactement à la vitesse de la route
     const t = a > st + (1 - st) * .6 ? a - 1 : a, z0 = l * .47; let z, h = .008, w = 1, ta = 4 * (1 - ss(0, .25, t / st)) + 58 * ss(.38, 1.02, t / st);
     if (t < 0) { const e = -t / .1; w = 1 - ss(0, 1, e); z = z0 + D * .1 * (e - e * e * .5) * .55; h += .10 * e * e; ta = 4 + 4 * e; } else if (t > st) { const e = (t - st) / .12; w = 1 - ss(0, 1, e); z = z0 - l - D * .12 * (e - e * e * .5) * .8; h += .20 * e * e; ta = 58 + 14 * e; } else z = z0 - D * t;
@@ -81,7 +81,7 @@ export class Coureur {
   tourne(o, dq) { this.lieu(o.parent, t1, r1); o.quaternion.premultiply(r1).premultiply(dq).premultiply(r1.invert()); }
   oriente(nom, angle, w) { const b = this.os[nom]; this.lieu(b.o.parent, t1, r1); q3.setFromAxisAngle(X, angle * R).multiply(b.w).premultiply(r1.invert()); b.o.quaternion.slerp(q3, w); }
   tient(c, f, w) { // jambe pliée juste ce qu'il faut pour que la pointe du pied reste posée
-    const pi = this.os['foot_' + c]; this.lieu(pi.o, e, r2); n1.copy(pi.p).sub(this.os['ball_' + c].p).applyAxisAngle(X, f.ta * R); but.set((c === 'l' ? 1 : -1) * .085, f.h + n1.y, f.z + n1.z).sub(e).multiplyScalar(w).add(e); this.plie(c);
+    const pi = this.os['foot_' + c]; this.lieu(pi.o, e, r2); n1.copy(pi.p).sub(this.os['ball_' + c].p).applyAxisAngle(X, f.ta * R); but.set((c === 'l' ? 1 : -1) * .115, f.h + n1.y, f.z + n1.z).sub(e).multiplyScalar(w).add(e); this.plie(c);
     this.oriente('foot_' + c, f.ta, w); this.oriente('ball_' + c, Math.min(f.ta, 10) * .5 + Math.max(0, f.ta - 60), w);
   }
   plie(c) { // amène la cheville sur « but » en pliant hanche et genou
@@ -93,7 +93,8 @@ export class Coureur {
     const p = this.p; this.corps.position.set(p.x, p.y, 0); this.met('pelvis', rot([Y, p.lac], [X, p.tang], [Z, p.roul]));
     for (const n of ['spine_01', 'spine_02', 'spine_03']) this.met(n, rot([Y, p.vrille / 3], [X, p.dos / 3], [Z, p.penche / 3])); this.met('neck_01', rot([Y, -p.vrille * .45 - p.lac * .5], [X, p.cou * .5])); this.met('head', rot([Y, -p.vrille * .4 - p.lac * .5], [X, p.cou * .5]));
     for (const [c, C, s] of [['l', 'L', 1], ['r', 'R', -1]]) {
-      this.met('thigh_' + c, rot([X, -p['ha' + C]], [Z, s * p['ec' + C]])); this.met('calf_' + c, rot([X, p['ge' + C]])); this.met('foot_' + c, rot([X, -p['ch' + C]])); this.met('ball_' + c, rot([X, Math.min(0, p['ch' + C]) * .7]));
+      // la jambe reste dans l'axe de la course quand le bassin tourne ; repliée, le tibia revient derrière la cuisse
+      this.met('thigh_' + c, rot([Y, -p.lac], [X, -p['ha' + C]], [Z, s * p['ec' + C]])); this.met('calf_' + c, rot([X, p['ge' + C]], [Z, -s * 5 * ss(20, 80, p['ge' + C])])); this.met('foot_' + c, rot([X, -p['ch' + C]])); this.met('ball_' + c, rot([X, Math.min(0, p['ch' + C]) * .7]));
       this.met('clavicle_' + c, rot([Z, s * Math.max(0, -p['ad' + C]) * .25])); this.met('upperarm_' + c, rot([X, -p['ep' + C]], [Z, -s * p['ad' + C]], [Y, -s * p['ro' + C]])); this.met('lowerarm_' + c, rot([this.axe[c], p['co' + C]])); { const m = this.main[c]; this.met('hand_' + c, rot([m.bras, s * (p['to' + C] ?? 0)], [m.plie, 6])); }
       if (!this.simple || !this.mains) for (const f of ['index', 'middle', 'ring', 'pinky']) for (const i of ['01', '02', '03']) this.met(`${f}_${i}_${c}`, rot([this.main[c].plie, p.poing * (i === '01' ? .85 : 1.1)])); if (!this.simple || !this.mains) for (const i of ['01', '02', '03']) this.met(`thumb_${i}_${c}`, rot([this.main[c][i === '01' ? 'pouce' : 'ferme'], p.poing * (i === '01' ? .55 : .75)]));
     }
