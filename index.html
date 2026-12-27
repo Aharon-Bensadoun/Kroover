@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>Kroover</title>
+<meta name="claude:search" content="Kroover: a 3D endless runner game in the style of Temple Run, with two maps. Galaxy: a neon rainbow road in deep space, six coloured runners, hurdles, laser barriers, plasma, meteors, a swinging planet and star gates. The Dragon: the back of a giant white dragon above the clouds, with gaps, walls, beams, fire, boulders and a bell. Plays with swipes on a phone or arrow keys on a computer.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><meta name="theme-color" content="#0b0518">
+<link rel="icon" href="data:,">
+  <script type="module" crossorigin src="./assets/index-BdOldjVp.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-BZv0POnp.css">
+</head><body>
+<canvas id="vue" aria-label="The game: a runner seen from behind"></canvas>
+<div id="hud" hidden>
+  <button id="bPause" class="rond" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3.4"/></svg></button>
+  <div id="score"><div class="m"><span id="metres">0</span><small> m</small></div><div id="record"></div></div>
+  <div id="soleils"><svg class="ie" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2.500l2.900 6.200 6.800.8-5 4.600 1.400 6.700L12 17.400l-6.100 3.400 1.400-6.700-5-4.600 6.800-.8z"/></svg><svg class="is" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg><span id="nb">0</span></div>
+  <div id="mult" class="marque">×1</div><div id="jauge"></div><div id="bonus"></div>
+  <div id="geste" aria-live="polite"></div><div id="annonce" aria-live="polite"></div>
+  <div id="touches"><span><kbd>← →</kbd>move</span><span><kbd>↑</kbd>jump</span><span><kbd>↓</kbd>slide</span></div>
+</div>
+<div id="flash"></div>
+<main id="accueil" class="ecran"><div class="fond"></div><h1><img src="./kroover_web.png" alt="Kroover"></h1><div class="marque t" id="titre">Galaxy</div>
+  <div class="bas"><p id="texte"></p><div id="cartes" role="radiogroup" aria-label="Choose a map"><button role="radio" aria-checked="true" data-c="galaxie"><i class="vg"></i><span>Galaxy</span></button><button role="radio" aria-checked="false" data-c="dragon"><i class="vd"></i><span>The Dragon</span></button></div><button id="bJouer" class="gros" disabled>Loading</button><div class="petits"><button id="bSon" class="rond" aria-label="Sound" aria-pressed="false"></button></div></div></main>
+<section id="pause" class="ecran voile" hidden><h2>Pause</h2><div class="bas"><button id="bReprendre" class="gros">Resume</button><div class="deux"><button id="bQuitter">Home</button><button id="bSon2">Sound off</button></div></div></section>
+<section id="fin" class="ecran voile" hidden><div class="haut"><p id="fRaison"></p><div id="fMetres"></div><div id="fPresque" class="marque"></div></div><dl id="fBilan"><div><dt id="fMonnaie">Stars collected</dt><dd id="fSoleils"></dd></div><div><dt>Best run</dt><dd id="fRecord"></dd></div></dl>
+  <div class="bas"><div id="fPalier"><div class="l"><span id="fpNom"></span><span id="fpNb"></span></div><div class="barre"><i id="fpBarre"></i></div></div><button id="bEncore" class="gros">Run again</button><div class="deux"><button id="bAccueil">Home</button></div></div></section></body></html>
