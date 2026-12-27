@@ -7,6 +7,8 @@ Two maps:
 - **Galaxy** (default): a neon rainbow road through space, with five other runners on their own ribbons.
 - **The Dragon**: a run along the back of a giant dragon, above the clouds.
 
+**Play it here: https://aharon-bensadoun.github.io/Kroover/**
+
 ## Controls
 
 | | Phone | Computer |
@@ -33,6 +35,7 @@ Add `?carte=galaxie` or `?carte=dragon` to the address to open a given map.
 
 - `jeu/`: the game (`src/` code, `public/` models, textures and fonts)
 - `outils/`: scripts that check the game (controls, obstacles, jump margins, smoothness) and prepare its pictures and models. They use paths from the original machine.
+- `scripts/enligne.mjs`: builds the game and puts it online (GitHub Pages)
 - `marque/`: logo, fonts and character pictures
 
 The heavy source models, drafts and captures are not in this repository.
